@@ -1,20 +1,33 @@
-# BriefReady frontend
+# BriefReady
 
-Run: open the folder in VS Code, then `python -m http.server 5500` and visit http://localhost:5500
-Files: api.js (network), logic.js (data), app.js (UI), tests/test_ui.py (user flows).
-Demo mode (`USE_DEMO = true` in api.js) works only with the two sample messages.
+Turns a messy client message into a clear, editable project brief, without guessing what the client meant.
 
-## Backend contract
-POST /api/review  body: {"message": "..."}
+**Live demo:** paste-your-link-here
 
-    {"score": 30,
-     "confirmed": [{"text": "...", "quote": "..."}],
-     "unclear":   [{"quote": "...", "note": "...", "question": "..."}],
-     "missing":   [{"item": "...", "question": "...", "must": true}]}
+## Features
+- Sorts the message into Confirmed, Unclear and Missing
+- Quotes the client's own words, and drops quotes that don't match
+- Editable brief, deliverables checklist and client questions
+- One-click copy
+- Saves your work in your browser
 
-If the page and FastAPI run on different ports, the backend needs CORSMiddleware
-with allow_origins=["http://localhost:5500"].
+## Tech stack
+HTML, CSS, JavaScript, Python, FastAPI, Gemini 3.5 Flash-Lite
 
-## Click-to-highlight hook
-Clicking a Confirmed or Unclear card fires `briefready:select` on `document`;
-`event.detail` is the quote.
+## Run locally
+1. `pip install -r backend/requirements.txt`
+2. Create `backend/.env` with `GEMINI_API_KEY=your_key`
+3. `python -m uvicorn backend.main:app --reload`
+4. Open http://127.0.0.1:8000
+
+## Privacy
+Messages are sent to Google's Gemini API for analysis. We don't store them in a database.
+
+## Team AGNISHAKTI
+- Kavya Gangwar: Team lead, backend
+- Krishna Gupta: Frontend and UI
+- Shristi Singh: Integration, testing and deployment
+- Riddhi Gangwar: Risk analysis, prompt and pitch
+
+## Disclosures
+Uses the Gemini API, FastAPI, Google Fonts and AI coding assistance.
