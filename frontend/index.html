@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefReady</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>BriefReady</h1>
+    <p>Agree on the work before you start it.</p>
+    <span id="saveStatus" role="status"></span>
+    <button type="button" id="resetBtn">Start over</button>
+  </header>
+  <main>
+    <section class="pane source">
+      <label for="message">Client’s message</label>
+      <textarea id="message" maxlength="10000" placeholder="Paste the client’s email or WhatsApp message"></textarea>
+      <div class="actions">
+        <button type="button" id="reviewBtn" class="primary">Review request</button>
+        <button type="button" id="sampleBtn">Sample: product site</button>
+        <button type="button" id="bakeryBtn">Sample: bakery</button>
+      </div>
+      <div id="error" role="alert" hidden>
+        <span id="errorText"></span>
+        <button type="button" id="retryBtn">Try again</button>
+      </div>
+    </section>
+    <section class="pane" aria-label="Review results">
+      <div id="empty">
+        <svg viewBox="0 0 320 190" aria-hidden="true">
+          <rect class="sheet" x="10" y="10" width="240" height="150" rx="6"/>
+          <path class="text" d="M32 42h180M32 70h120M32 98h190M32 126h90"/>
+          <path class="ok" d="M32 70h75"/><path class="warn" d="M130 98h62"/>
+          <rect class="sheet" x="170" y="112" width="140" height="66" rx="6"/>
+          <path class="bad" d="M188 135h100M188 155h70"/>
+        </svg>
+        <h2>See what they actually asked for</h2>
+        <p>Paste a message or try a sample. Confirmed requests, vague wording and open decisions are listed separately.</p>
+      </div>
+      <div id="skeleton" aria-label="Reviewing the message" hidden><i></i><i></i><i></i><i></i></div>
+      <div id="results" hidden>
+        <p id="stale" class="notice" hidden>The message has changed. Review it again to update the results.</p>
+        <p id="partial" class="notice" hidden>Some items in the reply were incomplete and have been left out.</p>
+        <div class="score"><label for="meter">Scope clarity</label><strong id="score"></strong><progress id="meter" max="100" value="0"></progress></div>
+        <nav role="tablist" aria-label="Result views">
+          <button type="button" role="tab" id="t-review" data-tab="review" aria-controls="panel-review">Review</button>
+          <button type="button" role="tab" id="t-brief" data-tab="brief" aria-controls="panel-brief">Brief</button>
+          <button type="button" role="tab" id="t-checklist" data-tab="checklist" aria-controls="panel-checklist">Checklist</button>
+          <button type="button" role="tab" id="t-questions" data-tab="questions" aria-controls="panel-questions">Questions</button>
+        </nav>
+        <div id="panel-review" role="tabpanel" aria-labelledby="t-review"></div>
+        <div id="panel-brief" role="tabpanel" aria-labelledby="t-brief">
+          <textarea id="brief" aria-label="Editable brief"></textarea>
+          <button type="button" class="primary" data-copy="brief">Copy brief and checklist</button>
+        </div>
+        <div id="panel-checklist" role="tabpanel" aria-labelledby="t-checklist">
+          <ul id="checklist"></ul>
+          <button type="button" id="addItemBtn">Add item</button>
+          <button type="button" class="primary" data-copy="brief">Copy brief and checklist</button>
+        </div>
+        <div id="panel-questions" role="tabpanel" aria-labelledby="t-questions">
+          <textarea id="questions" aria-label="Editable client questions"></textarea>
+          <button type="button" class="primary" data-copy="questions">Copy questions</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="api.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
