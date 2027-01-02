@@ -2,7 +2,7 @@
 
 Turns a messy client message into a clear, editable project brief, without guessing what the client meant.
 
-**Live demo:** paste-your-link-here
+**Live demo:** https://bbi-sg4d.netlify.app
 
 ## Features
 - Sorts the message into Confirmed, Unclear and Missing
