@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is plain HTML, CSS and JavaScript in frontend/, with no package.json
+# and nothing to compile, so there is no build command and no Node version to set.
+[build]
+  publish = "frontend"
