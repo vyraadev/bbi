@@ -2,7 +2,7 @@
 
 // Set USE_DEMO to false once the FastAPI server is running.
 const USE_DEMO = false;
-const API_URL = "http://127.0.0.1:8000/api/review";
+const API_URL = "/api/review";
 
 
 const SAMPLE = "Hey, we need a modern website built quickly. It should have a contact form and show our products. Make it user-friendly.";
